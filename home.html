@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven & Stone Realty — Global Luxury Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-forest: #162421;
+      --bg-forest-mid: #223530;
+      --ink-primary: #182220;
+      --ink-secondary: #5c6b67;
+      --ink-muted: #82918d;
+      --gold-primary: #c69c6d;
+      --gold-dark: #9e7344;
+      --gold-tint: #fdf6ec;
+      --emerald-accent: #2c5e4f;
+      --emerald-tint: #eff7f4;
+      --border-light: #e6dfd5;
+      --border-strong: #d4cabd;
+      --danger: #b91c1c;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(22, 36, 33, 0.05);
+      --shadow-md: 0 12px 28px rgba(22, 36, 33, 0.08);
+      --shadow-lg: 0 24px 48px rgba(22, 36, 33, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(22, 36, 33, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d8b282, #a87846);
+      color: var(--bg-forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 16px rgba(198, 156, 109, 0.25);
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-primary);
+      font-weight: 700;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #d6dfdc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn.active {
+      background: var(--gold-primary);
+      color: var(--bg-forest);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 156, 109, 0.3);
+    }
+
+    .nav-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .nav-badge.visible {
+      display: inline-block;
+    }
+
+    .auth-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-forest-mid);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      color: var(--bg-forest);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--bg-forest);
+      color: #f3d7b3;
+    }
+
+    .btn-primary:hover {
+      background: #233833;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold-primary);
+      color: var(--bg-forest);
+    }
+
+    .btn-gold:hover {
+      background: #d6ae7f;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bg-forest);
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.18);
+    }
+
+    /* Main Container & Views */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-forest);
+      color: #ffffff;
+      padding: 48px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(22, 36, 33, 0.94) 15%, rgba(22, 36, 33, 0.68) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(198, 156, 109, 0.18);
+      border: 1px solid rgba(198, 156, 109, 0.45);
+      color: #ebd0ad;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: #d6dfdc;
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: #f3efe9;
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-pill.active {
+      background: var(--bg-forest);
+      color: #f3d7b3;
+      border-color: var(--bg-forest);
+    }
+
+    /* Property Cards Grid */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .property-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .property-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-media {
+      position: relative;
+      height: 225px;
+      background: #1d2c28;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .property-card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .badge-sale {
+      background: var(--gold-primary);
+      color: var(--bg-forest);
+    }
+
+    .badge-rent {
+      background: var(--emerald-accent);
+      color: #ffffff;
+    }
+
+    .badge-public {
+      background: rgba(22, 36, 33, 0.85);
+      color: #ebd0ad;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bg-forest);
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--gold-dark);
+    }
+
+    .card-location {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .specs-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    /* Monthly / Yearly Pay Comparison Box (Rent Pay > Buy Pay) */
+    .pay-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .pay-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .pay-box.rent-box {
+      border-color: rgba(44, 94, 79, 0.35);
+      background: var(--emerald-tint);
+    }
+
+    .pay-box-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+
+    .pay-box.rent-box .pay-box-label {
+      color: var(--emerald-accent);
+    }
+
+    .pay-line {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .pay-line-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .pay-rule-note {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      color: var(--emerald-accent);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Interior Glimpse Quick Buttons */
+    .glimpse-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .glimpse-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .glimpse-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--gold-tint);
+      color: #6b4823;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .glimpse-chip:hover {
+      background: var(--gold-primary);
+      color: var(--bg-forest);
+      border-color: var(--gold-primary);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Upload Section & Reference Photo Cards */
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .upload-pic-header {
+      margin: 22px 0 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .upload-pic-title {
+      margin: 0 0 4px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .upload-pic-subtext {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--gold-tint);
+      border-color: var(--gold-primary);
+    }
+
+    .cat-section-block {
+      margin-bottom: 24px;
+    }
+
+    .cat-section-heading {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--bg-forest);
+      margin: 0 0 12px;
+    }
+
+    .pic-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .pic-slot-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pic-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pic-slot-num {
+      color: var(--ink-primary);
+    }
+
+    .pic-slot-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-tint);
+      color: var(--emerald-accent);
+      font-weight: 700;
+    }
+
+    .pic-slot-tag.paid {
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+    }
+
+    .pic-thumb-box {
+      width: 100%;
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1c2526;
+      border: 1px solid var(--border-light);
+    }
+
+    .pic-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .choose-file-dark-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #141918;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+    }
+
+    .choose-file-dark-btn:hover {
+      background: #273230;
+    }
+
+    .pic-url-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 8px 13px;
+    }
+
+    .pic-url-input:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      background: #ffffff;
+    }
+
+    .add-photo-dashed-card {
+      border: 2px dashed var(--border-strong);
+      background: rgba(243, 239, 233, 0.55);
+      border-radius: 18px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .add-photo-dashed-card:hover {
+      border-color: var(--bg-forest);
+      background: var(--gold-tint);
+    }
+
+    .add-photo-plus {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e6dfd5;
+      color: var(--ink-primary);
+      font-size: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-photo-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .add-photo-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Messages & My Uploads Dashboard */
+    .messages-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .messages-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chat-window {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+    }
+
+    .chat-header {
+      background: var(--bg-forest);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chat-bubbles {
+      flex: 1;
+      padding: 20px;
+      background: #f6f3ee;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 78%;
+    }
+
+    .bubble-row.incoming {
+      align-self: flex-start;
+    }
+
+    .bubble-row.outgoing {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .bubble-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .bubble-row.incoming .bubble {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-light);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble-row.outgoing .bubble {
+      background: var(--bg-forest);
+      color: #f8f4ee;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-composer {
+      padding: 14px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(16, 26, 24, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-card.narrow {
+      max-width: 460px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .room-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .room-tab-btn.active {
+      background: var(--bg-forest);
+      color: #f3d7b3;
+      border-color: var(--bg-forest);
+    }
+
+    .detail-stage {
+      width: 100%;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #182220;
+      margin-bottom: 12px;
+    }
+
+    .detail-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .detail-thumb-card {
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .detail-thumb-card.active {
+      border-color: var(--gold-dark);
+      box-shadow: 0 4px 12px rgba(158, 115, 68, 0.25);
+    }
+
+    .detail-thumb-card img {
+      width: 100%;
+      height: 74px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-thumb-caption {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding: 5px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      background: var(--bg-forest);
+      color: #faf8f5;
+      border: 1px solid rgba(198, 156, 109, 0.45);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .empty-state-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      max-width: 540px;
+      margin: 24px auto;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-title">HAVEN &amp; STONE</div>
+          <div class="brand-sub">Global Estates &amp; Realty</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="home">Home</button>
+        <button type="button" class="nav-btn" data-view="uploads">Uploads</button>
+        <button type="button" class="nav-btn" data-view="messages">
+          Messages <span class="nav-badge" id="unreadCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="auth-controls">
+        <select id="currencySelector" class="select" aria-label="Select Currency" style="width:auto; padding:6px 12px; font-size:12.5px; font-weight:700; border-radius:999px;">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="NGN">NGN (₦)</option>
+          <option value="CAD">CAD (CA$)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="AED">AED (د.إ)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+        <div id="authControls" style="display:flex; align-items:center; gap:10px;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <img
+          class="hero-bg"
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+          alt="Luxury Residence"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">Worldwide Public Catalog • Live Multi-Currency</span>
+          <h1>Architectural Homes Across the Globe</h1>
+          <p>
+            Preview bedrooms, kitchens, and exterior facades before booking. Compare transparent monthly and yearly Buy vs. Rent schedules in your local currency, and coordinate viewing times directly with our Admin.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-chip" id="publicCatalogCountChip">Loading public listings...</div>
+            <div class="stat-chip">Rent Pay &gt; Buy Pay Guaranteed</div>
+            <div class="stat-chip">Admin-Coordinated Viewings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="filter-panel">
+        <div class="field-group">
+          <label class="field-label" for="filterSearch">Search Location or Title</label>
+          <input type="text" id="filterSearch" class="input" placeholder="e.g. London, New York, Abuja, Villa..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filterCity">City / Country</label>
+          <select id="filterCity" class="select">
+            <option value="all">All Locations</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filterBeds">Minimum Bedrooms</label>
+          <select id="filterBeds" class="select">
+            <option value="0">Any Bedrooms</option>
+            <option value="2">2+ Bedrooms</option>
+            <option value="3">3+ Bedrooms</option>
+            <option value="4">4+ Bedrooms</option>
+            <option value="5">5+ Bedrooms</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Category Switcher: All / Home for Sale / For Rent -->
+      <div class="category-pills">
+        <div class="pill-row">
+          <button type="button" class="cat-pill active" data-cat="all">All Properties</button>
+          <button type="button" class="cat-pill" data-cat="sale">Home for Sale (Buy)</button>
+          <button type="button" class="cat-pill" data-cat="rent">For Rent</button>
+        </div>
+        <div style="font-size:12.5px; color:var(--ink-secondary); font-weight:600;" id="resultsSummaryText"></div>
+      </div>
+
+      <!-- Public Listings Grid -->
+      <div class="property-grid" id="propertyGrid"></div>
+    </section>
+
+    <!-- ==================== 2. UPLOADS VIEW ==================== -->
+    <section id="view-uploads" class="view-section">
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:20px;">
+          <div>
+            <span class="hero-kicker" style="background:var(--gold-tint); color:var(--gold-dark); border-color:rgba(198,156,109,0.4); margin-bottom:8px;">
+              Public Property Publisher
+            </span>
+            <h2 style="margin:0; font-size:32px; color:var(--bg-forest);" id="uploadFormHeading">
+              1. PROPERTY DETAILS &amp; CATEGORY
+            </h2>
+            <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-secondary);">
+              Published listings appear immediately to all visitors worldwide under <strong>Home for Sale</strong> or <strong>For Rent</strong>.
+            </p>
+          </div>
+          <div style="font-size:12.5px; background:var(--bg-subtle); padding:8px 14px; border-radius:12px; font-weight:600;" id="uploaderIdentityBanner"></div>
+        </div>
+
+        <form id="propertyUploadForm">
+          <input type="hidden" id="editingPropertyId" value="" />
+
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div class="field-group">
+              <label class="field-label" for="uploadListingType">Listing Category (Buy or Rent) *</label>
+              <select id="uploadListingType" class="select" required>
+                <option value="sale">Home for Sale (Upload for Buy)</option>
+                <option value="rent">For Rent (Upload for Rent)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadTitle">Property Title *</label>
+              <input type="text" id="uploadTitle" class="input" placeholder="e.g. Kensington Courtyard Villa" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadLocation">Location / Street Address *</label>
+              <input type="text" id="uploadLocation" class="input" placeholder="e.g. Kensington, London, UK" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadCity">City / Country *</label>
+              <input type="text" id="uploadCity" class="input" placeholder="e.g. London, UK or New York, USA" required />
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div class="field-group">
+              <label class="field-label" for="uploadBuyMonthly" id="labelBuyMonthly">Monthly Buy Pay (USD $) *</label>
+              <input type="number" id="uploadBuyMonthly" class="input" min="1" step="any" value="2400" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadRentMonthly" id="labelRentMonthly">Monthly Rent Pay (USD $) — Must Exceed Buy Pay *</label>
+              <input type="number" id="uploadRentMonthly" class="input" min="1" step="any" value="3200" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadBeds">Bedrooms *</label>
+              <input type="number" id="uploadBeds" class="input" min="1" max="25" value="4" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadBaths">Bathrooms *</label>
+              <input type="number" id="uploadBaths" class="input" min="1" max="25" value="4" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="uploadSqft">Area (Sq Ft) *</label>
+              <input type="number" id="uploadSqft" class="input" min="200" value="3800" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="uploadDescription">Architectural Description &amp; Interior Highlights *</label>
+            <textarea id="uploadDescription" class="textarea" rows="3" placeholder="Describe the bedrooms, chef's kitchen, living spaces, and neighborhood..." required></textarea>
+          </div>
+
+          <!-- Section 2: Reference Photo Slot Uploader -->
+          <div class="upload-pic-header">
+            <h3 class="upload-pic-title">2. UPLOAD HOUSE PICTURES: THE EXTERIOR &amp; THE INTERIOR &bull;</h3>
+            <p class="upload-pic-subtext" id="uploadSlotFeeNotice">
+              Each category allows up to 3 photos/details. Pay $10 per extra slot beyond 3.
+            </p>
+            <div class="preset-chips" id="uploadPresetChips"></div>
+          </div>
+
+          <div id="uploadCategorizedSections"></div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; padding-top:18px; border-top:1px solid var(--border-light);">
+            <button type="submit" class="btn btn-primary" id="submitUploadBtn">
+              Publish Property Publicly
+            </button>
+            <button type="button" class="btn btn-outline" id="cancelEditUploadBtn" style="display:none;">
+              Cancel Editing
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MESSAGES & MY UPLOADS VIEW ==================== -->
+    <section id="view-messages" class="view-section">
+      <div id="messagesContentContainer"></div>
+    </section>
+  </main>
+
+  <!-- ==================== PROPERTY DETAILS & INTERIOR VIEWER MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-sale" id="detailCategoryBadge">For Sale</span>
+          <h2 style="margin:6px 0 2px; font-size:28px; color:var(--bg-forest);" id="detailTitle">Property Title</h2>
+          <div style="font-size:13px; color:var(--ink-secondary);" id="detailLocation">Location</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeDetailModalBtn">Close</button>
+      </div>
+
+      <!-- Room Tabs: Exterior, Bedrooms, Kitchen, Living Room, Bathroom -->
+      <div class="room-tabs" id="detailRoomTabs"></div>
+
+      <!-- Main Active Room Preview -->
+      <div class="detail-stage">
+        <img id="detailMainImage" src="" alt="Room Preview" />
+      </div>
+
+      <!-- Complete Visual Gallery Grid of All Property Pictures -->
+      <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-secondary); margin-bottom:8px;">
+        All Property &amp; Interior Pictures (Click any photo to inspect)
+      </div>
+      <div class="detail-gallery-grid" id="detailAllPhotosGrid"></div>
+
+      <!-- Monthly & Yearly Payment Breakdown + Specs -->
+      <div id="detailMetaContent" style="margin-bottom:18px;"></div>
+
+      <!-- Admin-Coordinated Viewing Request Box -->
+      <div style="background:var(--bg-forest); color:#ffffff; border-radius:16px; padding:18px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-primary); margin-bottom:4px;">
+          Schedule Inspection / Required Time
+        </div>
+        <h3 style="margin:0 0 6px; font-size:21px;">Contact Admin to Discuss Viewing Time</h3>
+        <p style="margin:0 0 12px; font-size:12.5px; color:#d6dfdc;">
+          Inspection times are not auto-fixed via calendar. Sign in and message the Admin directly to arrange a convenient meeting time.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input
+            type="text"
+            id="detailViewingInput"
+            class="input"
+            style="flex:1; min-width:220px;"
+            placeholder="Write a message to Admin about your preferred viewing day/time..."
+          />
+          <button type="button" class="btn btn-gold" id="sendViewingRequestBtn">
+            Discuss Viewing Time
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIFIED LOG IN / SIGN UP MODAL ==================== -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0; font-size:26px; color:var(--bg-forest);" id="authModalTitle">Log In to Your Account</h2>
+          <p style="margin:4px 0 0; font-size:12.5px; color:var(--ink-secondary);" id="authModalSubtitle">
+            Sign in with your registered account or create a new account first.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeAuthModalBtn">Close</button>
+      </div>
+
+      <div id="authNoticeBanner" style="display:none; background:var(--gold-tint); border:1px solid rgba(198,156,109,0.5); color:#6b4823; padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:600; margin-bottom:14px;"></div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--bg-subtle); padding:5px; border-radius:12px; margin-bottom:16px;">
+        <button type="button" class="btn btn-sm btn-primary" id="switchToLoginTabBtn">Log In</button>
+        <button type="button" class="btn btn-sm btn-outline" id="switchToSignupTabBtn" style="border:none;">Sign Up</button>
+      </div>
+
+      <form id="authForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="field-group" id="authNameGroup" style="display:none;">
+          <label class="field-label" for="authNameInput">Full Name *</label>
+          <input type="text" id="authNameInput" class="input" placeholder="e.g. Elena Vance" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="authEmailInput">Email Address *</label>
+          <input type="email" id="authEmailInput" class="input" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="authPasswordInput">Password *</label>
+          <input type="password" id="authPasswordInput" class="input" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="margin-top:4px;">
+          Log In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toastBanner"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "haven_stone_realty_v1";
+      const SHARED_CATALOG_KEY = "haven_stone_public_catalog_v1";
+      const REGISTERED_USERS_KEY = "haven_stone_registered_users_v1";
+      const CURRENCY_STORAGE_KEY = "haven_stone_selected_currency_v1";
+      const PUBLIC_BROADCAST_CHANNEL = "haven_stone_public_listings_channel";
+
+      const CURRENCIES = {
+        USD: { code: "USD", symbol: "$", rate: 1, decimals: 0 },
+        EUR: { code: "EUR", symbol: "€", rate: 0.92, decimals: 0 },
+        GBP: { code: "GBP", symbol: "£", rate: 0.79, decimals: 0 },
+        NGN: { code: "NGN", symbol: "₦", rate: 1550, decimals: 0 },
+        CAD: { code: "CAD", symbol: "CA$", rate: 1.38, decimals: 0 },
+        AUD: { code: "AUD", symbol: "A$", rate: 1.52, decimals: 0 },
+        AED: { code: "AED", symbol: "AED ", rate: 3.67, decimals: 0 },
+        JPY: { code: "JPY", symbol: "¥", rate: 152, decimals: 0 }
+      };
+
+      const ROOM_PHOTOS_PRESETS = {
+        exterior: [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80"
+        ],
+        bedroom: [
+          "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=80"
+        ],
+        kitchen: [
+          "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=1200&q=80"
+        ],
+        livingRoom: [
+          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+        ],
+        bathroom: [
+          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80"
+        ]
+      };
+
+      const UPLOAD_CATEGORIES = [
+        { key: "exterior", label: "Section A: The Exterior (Front View, Compound & Gate)" },
+        { key: "bedroom", label: "Section B: The Bedrooms (Master & Guest Suites)" },
+        { key: "kitchen", label: "Section C: The Kitchen & Dining Area" },
+        { key: "livingRoom", label: "Section D: Living Room & Lounge" },
+        { key: "bathroom", label: "Section E: Bathrooms & Spa Suites" }
+      ];
+
+      const DEFAULT_PROPERTIES = [
+        {
+          id: "prop-london-townhouse",
+          title: "The Kensington Courtyard Residence",
+          listingType: "sale",
+          city: "London, UK",
+          location: "South Kensington, London, United Kingdom",
+          beds: 5,
+          baths: 6,
+          sqft: 5400,
+          buyMonthly: 3200,
+          rentMonthly: 4600,
+          isPublic: true,
+          ownerEmail: "admin@havenandstone.example",
+          ownerName: "Elena Vance (Admin)",
+          description:
+            "Architectural residence featuring double-volume living spaces, a chef's marble kitchen, landscaped courtyard, and private bedroom suites.",
+          photos: {
+            exterior: [ROOM_PHOTOS_PRESETS.exterior[0]],
+            bedroom: [ROOM_PHOTOS_PRESETS.bedroom[0]],
+            kitchen: [ROOM_PHOTOS_PRESETS.kitchen[0]],
+            livingRoom: [ROOM_PHOTOS_PRESETS.livingRoom[0]],
+            bathroom: [ROOM_PHOTOS_PRESETS.bathroom[0]]
+          }
+        },
+        {
+          id: "prop-global-penthouse",
+          title: "Skyline Harbor Penthouse",
+          listingType: "rent",
+          city: "New York, USA",
+          location: "Tribeca, New York, United States",
+          beds: 4,
+          baths: 4,
+          sqft: 3900,
+          buyMonthly: 2900,
+          rentMonthly: 4100,
+          isPublic: true,
+          ownerEmail: "admin@havenandstone.example",
+          ownerName: "Elena Vance (Admin)",
+          description:
+            "Sunlit corner penthouse with panoramic waterfront views, spacious en-suite bedrooms, and a modern island kitchen.",
+          photos: {
+            exterior: [ROOM_PHOTOS_PRESETS.exterior[1]],
+            bedroom: [ROOM_PHOTOS_PRESETS.bedroom[1]],
+            kitchen: [ROOM_PHOTOS_PRESETS.kitchen[1]],
+            livingRoom: [ROOM_PHOTOS_PRESETS.livingRoom[1]],
+            bathroom: [ROOM_PHOTOS_PRESETS.bathroom[1]]
+          }
+        },
+        {
+          id: "prop-abuja-villa",
+          title: "The Royal Courtyard Villa",
+          listingType: "sale",
+          city: "Abuja, Nigeria",
+          location: "Maitama District, Abuja, Nigeria",
+          beds: 5,
+          baths: 6,
+          sqft: 5200,
+          buyMonthly: 2400,
+          rentMonthly: 3500,
+          isPublic: true,
+          ownerEmail: "admin@havenandstone.example",
+          ownerName: "Elena Vance (Admin)",
+          description:
+            "Contemporary gated estate with private garden terraces, bespoke marble kitchen, and tranquil bedroom suites.",
+          photos: {
+            exterior: [ROOM_PHOTOS_PRESETS.exterior[2]],
+            bedroom: [ROOM_PHOTOS_PRESETS.bedroom[2]],
+            kitchen: [ROOM_PHOTOS_PRESETS.kitchen[2]],
+            livingRoom: [ROOM_PHOTOS_PRESETS.livingRoom[2]],
+            bathroom: [ROOM_PHOTOS_PRESETS.bathroom[2]]
+          }
+        }
+      ];
+
+      const DEFAULT_MESSAGES = [
+        {
+          id: "msg-welcome-1",
+          propertyId: "prop-london-townhouse",
+          propertyTitle: "The Kensington Courtyard Residence",
+          senderName: "Elena Vance (Admin)",
+          senderEmail: "admin@havenandstone.example",
+          ownerEmail: "admin@havenandstone.example",
+          text: "Welcome to Haven & Stone Realty. Reach out anytime from anywhere in the world to discuss a suitable viewing time for any home.",
+          timestamp: "Today"
+        }
+      ];
+
+      let selectedCurrency = localStorage.getItem(CURRENCY_STORAGE_KEY) || "USD";
+      if (!CURRENCIES[selectedCurrency]) selectedCurrency = "USD";
+
+      function formatMoney(usdAmount) {
+        const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.USD;
+        const converted = Number(usdAmount || 0) * cfg.rate;
+        return (
+          cfg.symbol +
+          converted.toLocaleString(undefined, {
+            minimumFractionDigits: cfg.decimals,
+            maximumFractionDigits: cfg.decimals
+          })
+        );
+      }
+
+      function toUsdFromSelected(localAmount) {
+        const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.USD;
+        return Number(localAmount || 0) / (cfg.rate || 1);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastBanner");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3400);
+      }
+
+      function loadRegisteredUsers() {
+        try {
+          const raw = localStorage.getItem(REGISTERED_USERS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRegisteredUsers(users) {
+        try {
+          localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+        } catch {
+          // Ignore storage quota error
+        }
+      }
+
+      function mergePublicProperties(primaryList, secondaryList) {
+        const map = new Map();
+        [...primaryList, ...secondaryList].forEach((p) => {
+          if (p && p.id) {
+            map.set(p.id, { ...p, isPublic: true });
+          }
+        });
+        return Array.from(map.values());
+      }
+
+      function loadInitialState() {
+        let saved = null;
+        let sharedCatalog = [];
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch {
+          saved = null;
+        }
+        try {
+          const sharedRaw = localStorage.getItem(SHARED_CATALOG_KEY);
+          if (sharedRaw) {
+            const parsed = JSON.parse(sharedRaw);
+            if (Array.isArray(parsed)) sharedCatalog = parsed;
+          }
+        } catch {
+          sharedCatalog = [];
+        }
+
+        const baseProps =
+          saved && Array.isArray(saved.properties) && saved.properties.length
+            ? saved.properties
+            : DEFAULT_PROPERTIES;
+
+        const mergedProps = mergePublicProperties(baseProps, sharedCatalog);
+
+        return {
+          currentUser: saved?.currentUser || null,
+          properties: mergedProps,
+          messages:
+            saved && Array.isArray(saved.messages) ? saved.messages : DEFAULT_MESSAGES
+        };
+      }
+
+      const appState = loadInitialState();
+      let activeView = "home";
+      let activeCategory = "all";
+      let detailPropertyId = null;
+      let detailActiveRoom = "exterior";
+      let detailActivePhotoUrl = "";
+      let activeChatPropertyId = null;
+      let pendingPostAuthAction = null;
+      let authModalMode = "login";
+
+      let uploadSlotsState = {
+        exterior: [ROOM_PHOTOS_PRESETS.exterior[0]],
+        bedroom: [ROOM_PHOTOS_PRESETS.bedroom[0]],
+        kitchen: [ROOM_PHOTOS_PRESETS.kitchen[0]],
+        livingRoom: [ROOM_PHOTOS_PRESETS.livingRoom[0]],
+        bathroom: [ROOM_PHOTOS_PRESETS.bathroom[0]]
+      };
+
+      const broadcastChannel =
+        typeof BroadcastChannel !== "undefined"
+          ? new BroadcastChannel(PUBLIC_BROADCAST_CHANNEL)
+          : null;
+
+      function persistState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              currentUser: appState.currentUser,
+              properties: appState.properties,
+              messages: appState.messages
+            })
+          );
+          localStorage.setItem(
+            SHARED_CATALOG_KEY,
+            JSON.stringify(appState.properties)
+          );
+          if (broadcastChannel) {
+            broadcastChannel.postMessage({
+              type: "CATALOG_UPDATED",
+              properties: appState.properties
+            });
+          }
+        } catch {
+          // Ignore storage quota limits
+        }
+      }
+
+      if (broadcastChannel) {
+        broadcastChannel.onmessage = (event) => {
+          if (event.data?.type === "CATALOG_UPDATED" && Array.isArray(event.data.properties)) {
+            appState.properties = mergePublicProperties(
+              event.data.properties,
+              appState.properties
+            );
+            renderHome();
+            renderMessagesView();
+          }
+        };
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === SHARED_CATALOG_KEY && e.newValue) {
+          try {
+            const incoming = JSON.parse(e.newValue);
+            if (Array.isArray(incoming)) {
+              appState.properties = mergePublicProperties(incoming, appState.properties);
+              renderHome();
+              renderMessagesView();
+            }
+          } catch {
+            // Ignore malformed JSON
+          }
+        }
+      });
+
+      // ==================== AUTHENTICATION ====================
+      function renderAuthControls() {
+        const container = document.getElementById("authControls");
+        if (!container) return;
+
+        if (appState.currentUser) {
+          const initial = (appState.currentUser.name || appState.currentUser.email || "U").charAt(0);
+          container.innerHTML = `
+            <div class="user-pill">
+              <span class="user-avatar">${escapeHtml(initial)}</span>
+              <span>${escapeHtml(appState.currentUser.name || appState.currentUser.email)}</span>
+            </div>
+            <button type="button" class="btn btn-ghost-light btn-sm" id="logoutBtn">Log Out</button>
+          `;
+          document.getElementById("logoutBtn")?.addEventListener("click", () => {
+            appState.currentUser = null;
+            persistState();
+            renderAuthControls();
+            renderMessagesView();
+            if (activeView === "uploads") switchView("home");
+            showToast("Signed out safely.");
+          });
+        } else {
+          container.innerHTML = `
+            <button type="button" class="btn btn-gold btn-sm" id="openLoginModalBtn">Log In</button>
+          `;
+          document.getElementById("openLoginModalBtn")?.addEventListener("click", () => {
+            openAuthModal("login", "");
+          });
+        }
+      }
+
+      function openAuthModal(mode = "login", noticeText = "", afterAuthCallback = null) {
+        authModalMode = mode;
+        pendingPostAuthAction = afterAuthCallback;
+
+        const modal = document.getElementById("authModal");
+        const notice = document.getElementById("authNoticeBanner");
+        if (notice) {
+          if (noticeText) {
+            notice.textContent = noticeText;
+            notice.style.display = "block";
+          } else {
+            notice.style.display = "none";
+          }
+        }
+
+        updateAuthModalModeUI();
+        modal?.classList.add("open");
+      }
+
+      function closeAuthModal() {
+        document.getElementById("authModal")?.classList.remove("open");
+      }
+
+      function updateAuthModalModeUI() {
+        const isSignup = authModalMode === "signup";
+        const titleEl = document.getElementById("authModalTitle");
+        const subEl = document.getElementById("authModalSubtitle");
+        const nameGroup = document.getElementById("authNameGroup");
+        const nameInput = document.getElementById("authNameInput");
+        const submitBtn = document.getElementById("authSubmitBtn");
+        const loginTab = document.getElementById("switchToLoginTabBtn");
+        const signupTab = document.getElementById("switchToSignupTabBtn");
+
+        if (titleEl) titleEl.textContent = isSignup ? "Create an Account" : "Log In to Your Account";
+        if (subEl) {
+          subEl.textContent = isSignup
+            ? "Register once so your uploads, messages, and profile stay stored."
+            : "Only registered accounts can log in. New here? Switch to Sign Up.";
+        }
+        if (nameGroup) nameGroup.style.display = isSignup ? "flex" : "none";
+        if (nameInput) nameInput.required = isSignup;
+        if (submitBtn) submitBtn.textContent = isSignup ? "Create Account & Continue" : "Log In";
+
+        if (loginTab && signupTab) {
+          loginTab.className = isSignup ? "btn btn-sm btn-outline" : "btn btn-sm btn-primary";
+          signupTab.className = isSignup ? "btn btn-sm btn-primary" : "btn btn-sm btn-outline";
+        }
+      }
+
+      document.getElementById("switchToLoginTabBtn")?.addEventListener("click", () => {
+        authModalMode = "login";
+        updateAuthModalModeUI();
+      });
+
+      document.getElementById("switchToSignupTabBtn")?.addEventListener("click", () => {
+        authModalMode = "signup";
+        updateAuthModalModeUI();
+      });
+
+      document.getElementById("closeAuthModalBtn")?.addEventListener("click", closeAuthModal);
+
+      document.getElementById("authForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = (document.getElementById("authEmailInput")?.value || "").trim().toLowerCase();
+        const password = document.getElementById("authPasswordInput")?.value || "";
+        const fullName = (document.getElementById("authNameInput")?.value || "").trim();
+
+        if (!email || !password) {
+          showToast("Please enter your email and password.");
+          return;
+        }
+
+        const users = loadRegisteredUsers();
+
+        if (authModalMode === "signup") {
+          if (!fullName) {
+            showToast("Please enter your full name to sign up.");
+            return;
+          }
+          if (users.some((u) => u.email === email)) {
+            showToast("This email is already registered. Please log in.");
+            authModalMode = "login";
+            updateAuthModalModeUI();
+            return;
+          }
+          const newUser = {
+            id: "usr-" + Date.now(),
+            name: fullName,
+            email,
+            password
+          };
+          users.push(newUser);
+          saveRegisteredUsers(users);
+          appState.currentUser = { id: newUser.id, name: newUser.name, email: newUser.email };
+          persistState();
+          renderAuthControls();
+          closeAuthModal();
+          showToast(`Account created! Welcome, ${newUser.name}.`);
+          if (typeof pendingPostAuthAction === "function") {
+            const cb = pendingPostAuthAction;
+            pendingPostAuthAction = null;
+            cb();
+          }
+        } else {
+          const existing = users.find((u) => u.email === email);
+          if (!existing) {
+            showToast("No account found for this email. Please Sign Up first.");
+            authModalMode = "signup";
+            updateAuthModalModeUI();
+            return;
+          }
+          if (existing.password !== password) {
+            showToast("Incorrect password. Please try again.");
+            return;
+          }
+          appState.currentUser = {
+            id: existing.id,
+            name: existing.name,
+            email: existing.email
+          };
+          persistState();
+          renderAuthControls();
+          closeAuthModal();
+          showToast(`Welcome back, ${existing.name}!`);
+          if (typeof pendingPostAuthAction === "function") {
+            const cb = pendingPostAuthAction;
+            pendingPostAuthAction = null;
+            cb();
+          }
+        }
+      });
+
+      // ==================== NAVIGATION ====================
+      function switchView(viewName) {
+        if (viewName === "uploads" && !appState.currentUser) {
+          openAuthModal(
+            "signup",
+            "Please sign up or log in before uploading a property.",
+            () => switchView("uploads")
+          );
+          return;
+        }
+
+        activeView = viewName;
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `view-${viewName}`);
+        });
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewName);
+        });
+
+        if (viewName === "home") renderHome();
+        if (viewName === "uploads") renderUploadsView();
+        if (viewName === "messages") renderMessagesView();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById("brandHomeBtn")?.addEventListener("click", () => switchView("home"));
+
+      // ==================== HOME VIEW & FILTERING ====================
+      function updateCityFilterOptions() {
+        const select = document.getElementById("filterCity");
+        if (!select) return;
+        const current = select.value || "all";
+        const cities = Array.from(
+          new Set(appState.properties.map((p) => (p.city || "").trim()).filter(Boolean))
+        );
+        select.innerHTML =
+          `<option value="all">All Locations (${cities.length})</option>` +
+          cities
+            .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+            .join("");
+        if (cities.includes(current)) select.value = current;
+      }
+
+      function getFilteredProperties() {
+        const search = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
+        const city = document.getElementById("filterCity")?.value || "all";
+        const minBeds = Number(document.getElementById("filterBeds")?.value || 0);
+
+        return appState.properties.filter((prop) => {
+          const matchesCat = activeCategory === "all" || prop.listingType === activeCategory;
+          const matchesCity = city === "all" || (prop.city || "") === city;
+          const matchesBeds = Number(prop.beds || 0) >= minBeds;
+          const hay = `${prop.title} ${prop.location} ${prop.city} ${prop.description}`.toLowerCase();
+          const matchesSearch = !search || hay.includes(search);
+          return matchesCat && matchesCity && matchesBeds && matchesSearch;
+        });
+      }
+
+      function renderHome() {
+        updateCityFilterOptions();
+        const grid = document.getElementById("propertyGrid");
+        const countChip = document.getElementById("publicCatalogCountChip");
+        const summaryText = document.getElementById("resultsSummaryText");
+        if (!grid) return;
+
+        const filtered = getFilteredProperties();
+        if (countChip) {
+          countChip.textContent = `${appState.properties.length} Public Properties Live`;
+        }
+        if (summaryText) {
+          summaryText.textContent = `Showing ${filtered.length} of ${appState.properties.length} properties (${selectedCurrency})`;
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state-box" style="grid-column:1/-1;">
+              <h3 style="margin:0 0 8px; font-size:24px;">No matching properties found</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">Try resetting your search filters or switching between Home for Sale and For Rent.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((prop) => {
+            const buyMonthly = Number(prop.buyMonthly || 2000);
+            const buyYearly = buyMonthly * 12;
+            const rentMonthly = Math.max(Number(prop.rentMonthly || 0), Math.round(buyMonthly * 1.25));
+            const rentYearly = rentMonthly * 12;
+            const coverImg =
+              prop.photos?.exterior?.[0] || ROOM_PHOTOS_PRESETS.exterior[0];
+            const isRent = prop.listingType === "rent";
+
+            return `
+              <article class="property-card">
+                <div class="card-media" data-open-details="${escapeHtml(prop.id)}">
+                  <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(prop.title)}" />
+                  <div class="card-badges">
+                    <span class="badge ${isRent ? "badge-rent" : "badge-sale"}">
+                      ${isRent ? "For Rent" : "Home for Sale"}
+                    </span>
+                    <span class="badge badge-public">Public</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div>
+                    <h3 class="card-title" data-open-details="${escapeHtml(prop.id)}">${escapeHtml(prop.title)}</h3>
+                    <div class="card-location">${escapeHtml(prop.location)}</div>
+                  </div>
+
+                  <div class="specs-row">
+                    <span>${Number(prop.beds || 0)} Beds</span>
+                    <span>•</span>
+                    <span>${Number(prop.baths || 0)} Baths</span>
+                    <span>•</span>
+                    <span>${Number(prop.sqft || 0).toLocaleString()} sq ft</span>
+                  </div>
+
+                  <div class="pay-comparison">
+                    <div class="pay-box">
+                      <div class="pay-box-label">Buy Pay</div>
+                      <div class="pay-line">${formatMoney(buyMonthly)}/mo</div>
+                      <div class="pay-line-sub">${formatMoney(buyYearly)}/yr</div>
+                    </div>
+                    <div class="pay-box rent-box">
+                      <div class="pay-box-label">Rent Pay</div>
+                      <div class="pay-line">${formatMoney(rentMonthly)}/mo</div>
+                      <div class="pay-line-sub">${formatMoney(rentYearly)}/yr</div>
+                    </div>
+                    <div class="pay-rule-note">Rent pay &gt; Buy pay • Viewing in ${escapeHtml(selectedCurrency)}</div>
+                  </div>
+
+                  <div class="glimpse-bar">
+                    <span class="glimpse-label">Interior Glimpse:</span>
+                    <button type="button" class="glimpse-chip" data-open-room="bedroom" data-prop-id="${escapeHtml(prop.id)}">Bedrooms</button>
+                    <button type="button" class="glimpse-chip" data-open-room="kitchen" data-prop-id="${escapeHtml(prop.id)}">Kitchen</button>
+                  </div>
+
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-outline btn-sm" data-open-details="${escapeHtml(prop.id)}">View Details</button>
+                    <button type="button" class="btn btn-gold btn-sm" data-discuss-meet="${escapeHtml(prop.id)}">Discuss Time</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      document.getElementById("filterSearch")?.addEventListener("input", renderHome);
+      document.getElementById("filterCity")?.addEventListener("change", renderHome);
+      document.getElementById("filterBeds")?.addEventListener("change", renderHome);
+      document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
+        const s = document.getElementById("filterSearch");
+        const c = document.getElementById("filterCity");
+        const b = document.getElementById("filterBeds");
+        if (s) s.value = "";
+        if (c) c.value = "all";
+        if (b) b.value = "0";
+        activeCategory = "all";
+        document.querySelectorAll(".cat-pill").forEach((p) => {
+          p.classList.toggle("active", p.dataset.cat === "all");
+        });
+        renderHome();
+      });
+
+      document.querySelectorAll(".cat-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.dataset.cat || "all";
+          document.querySelectorAll(".cat-pill").forEach((p) => {
+            p.classList.toggle("active", p === pill);
+          });
+          renderHome();
+        });
+      });
+
+      document.getElementById("propertyGrid")?.addEventListener("click", (e) => {
+        const roomBtn = e.target.closest("[data-open-room]");
+        if (roomBtn) {
+          openPropertyDetailModal(roomBtn.dataset.propId, roomBtn.dataset.openRoom);
+          return;
+        }
+        const detailsEl = e.target.closest("[data-open-details]");
+        if (detailsEl) {
+          openPropertyDetailModal(detailsEl.dataset.openDetails, "exterior");
+          return;
+        }
+        const discussEl = e.target.closest("[data-discuss-meet]");
+        if (discussEl) {
+          openPropertyDetailModal(discussEl.dataset.discussMeet, "exterior", true);
+        }
+      });
+
+      // ==================== PROPERTY DETAILS MODAL & ALL PICTURES GALLERY ====================
+      function openPropertyDetailModal(propId, roomKey = "exterior", focusInput = false) {
+        const prop = appState.properties.find((p) => p.id === propId);
+        if (!prop) return;
+        detailPropertyId = prop.id;
+        detailActiveRoom = roomKey;
+        const roomPhotos = prop.photos?.[roomKey] || prop.photos?.exterior || [];
+        detailActivePhotoUrl = roomPhotos[0] || ROOM_PHOTOS_PRESETS.exterior[0];
+        renderDetailModal();
+        document.getElementById("detailModal")?.classList.add("open");
+        if (focusInput) {
+          setTimeout(() => document.getElementById("detailViewingInput")?.focus(), 80);
+        }
+      }
+
+      function renderDetailModal() {
+        const prop = appState.properties.find((p) => p.id === detailPropertyId);
+        if (!prop) return;
+
+        const isRent = prop.listingType === "rent";
+        const badge = document.getElementById("detailCategoryBadge");
+        if (badge) {
+          badge.textContent = isRent ? "For Rent" : "Home for Sale";
+          badge.className = `badge ${isRent ? "badge-rent" : "badge-sale"}`;
+        }
+
+        const titleEl = document.getElementById("detailTitle");
+        const locEl = document.getElementById("detailLocation");
+        if (titleEl) titleEl.textContent = prop.title;
+        if (locEl) locEl.textContent = `${prop.location} • Listed by ${prop.ownerName || "Owner"}`;
+
+        const rooms = [
+          { key: "exterior", label: "Exterior" },
+          { key: "bedroom", label: "Bedrooms" },
+          { key: "kitchen", label: "Kitchen" },
+          { key: "livingRoom", label: "Living Room" },
+          { key: "bathroom", label: "Bathrooms" }
+        ];
+
+        const tabsContainer = document.getElementById("detailRoomTabs");
+        if (tabsContainer) {
+          tabsContainer.innerHTML = rooms
+            .map((r) => {
+              const count = (prop.photos?.[r.key] || []).length;
+              return `
+                <button type="button" class="room-tab-btn ${detailActiveRoom === r.key ? "active" : ""}" data-detail-room="${r.key}">
+                  ${r.label} (${count})
+                </button>
+              `;
+            })
+            .join("");
+        }
+
+        // Collect all photos across all sections so viewers can see every picture
+        const allPhotos = [];
+        rooms.forEach((r) => {
+          (prop.photos?.[r.key] || []).forEach((url, idx) => {
+            if (url) {
+              allPhotos.push({
+                roomKey: r.key,
+                label: `${r.label} #${idx + 1}`,
+                url
+              });
+            }
+          });
+        });
+
+        if (!detailActivePhotoUrl && allPhotos.length) {
+          detailActivePhotoUrl = allPhotos[0].url;
+        }
+
+        const mainImg = document.getElementById("detailMainImage");
+        if (mainImg) {
+          mainImg.src = detailActivePhotoUrl || ROOM_PHOTOS_PRESETS.exterior[0];
+        }
+
+        const galleryGrid = document.getElementById("detailAllPhotosGrid");
+        if (galleryGrid) {
+          galleryGrid.innerHTML = allPhotos
+            .map(
+              (item) => `
+                <button
+                  type="button"
+                  class="detail-thumb-card ${item.url === detailActivePhotoUrl ? "active" : ""}"
+                  data-select-photo-url="${escapeHtml(item.url)}"
+                  data-select-photo-room="${escapeHtml(item.roomKey)}"
+                >
+                  <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}" />
+                  <div class="detail-thumb-caption">${escapeHtml(item.label)}</div>
+                </button>
+              `
+            )
+            .join("");
+        }
+
+        const buyMonthly = Number(prop.buyMonthly || 2000);
+        const buyYearly = buyMonthly * 12;
+        const rentMonthly = Math.max(Number(prop.rentMonthly || 0), Math.round(buyMonthly * 1.25));
+        const rentYearly = rentMonthly * 12;
+
+        const metaEl = document.getElementById("detailMetaContent");
+        if (metaEl) {
+          metaEl.innerHTML = `
+            <div class="pay-comparison" style="margin-bottom:14px;">
+              <div class="pay-box">
+                <div class="pay-box-label">Buy Payment Schedule</div>
+                <div class="pay-line">${formatMoney(buyMonthly)}/mo</div>
+                <div class="pay-line-sub">${formatMoney(buyYearly)}/yr</div>
+              </div>
+              <div class="pay-box rent-box">
+                <div class="pay-box-label">Rent Payment Schedule</div>
+                <div class="pay-line">${formatMoney(rentMonthly)}/mo</div>
+                <div class="pay-line-sub">${formatMoney(rentYearly)}/yr</div>
+              </div>
+            </div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">${escapeHtml(prop.description || "")}</p>
+          `;
+        }
+      }
+
+      document.getElementById("detailRoomTabs")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-detail-room]");
+        if (!btn) return;
+        const prop = appState.properties.find((p) => p.id === detailPropertyId);
+        if (!prop) return;
+        detailActiveRoom = btn.dataset.detailRoom;
+        const list = prop.photos?.[detailActiveRoom] || [];
+        if (list[0]) detailActivePhotoUrl = list[0];
+        renderDetailModal();
+      });
+
+      document.getElementById("detailAllPhotosGrid")?.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-select-photo-url]");
+        if (!card) return;
+        detailActivePhotoUrl = card.dataset.selectPhotoUrl;
+        detailActiveRoom = card.dataset.selectPhotoRoom || detailActiveRoom;
+        renderDetailModal();
+      });
+
+      document.getElementById("closeDetailModalBtn")?.addEventListener("click", () => {
+        document.getElementById("detailModal")?.classList.remove("open");
+      });
+
+      document.getElementById("sendViewingRequestBtn")?.addEventListener("click", () => {
+        const prop = appState.properties.find((p) => p.id === detailPropertyId);
+        if (!prop) return;
+
+        const note =
+          (document.getElementById("detailViewingInput")?.value || "").trim() ||
+          `Hello Admin, I would like to discuss a suitable time to inspect "${prop.title}".`;
+
+        const dispatchViewingMessage = () => {
+          const sender = appState.currentUser;
+          appState.messages.push({
+            id: "msg-" + Date.now(),
+            propertyId: prop.id,
+            propertyTitle: prop.title,
+            senderName: sender.name,
+            senderEmail: sender.email,
+            ownerEmail: prop.ownerEmail || "admin@havenandstone.example",
+            text: note,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+          persistState();
+          updateUnreadBadge();
+          const input = document.getElementById("detailViewingInput");
+          if (input) input.value = "";
+          document.getElementById("detailModal")?.classList.remove("open");
+          activeChatPropertyId = prop.id;
+          showToast("Message sent to Admin! Opening your conversation...");
+          switchView("messages");
+        };
+
+        if (!appState.currentUser) {
+          openAuthModal(
+            "signup",
+            "Please sign up or log in before contacting the Admin to discuss viewing times.",
+            dispatchViewingMessage
+          );
+          return;
+        }
+
+        dispatchViewingMessage();
+      });
+
+      // ==================== UPLOADS VIEW & REFERENCE PHOTO SLOTS ====================
+      function renderUploadsView() {
+        const banner = document.getElementById("uploaderIdentityBanner");
+        if (banner && appState.currentUser) {
+          banner.textContent = `Signed in as ${appState.currentUser.name} (${appState.currentUser.email})`;
+        }
+
+        const chipsContainer = document.getElementById("uploadPresetChips");
+        if (chipsContainer) {
+          chipsContainer.innerHTML = UPLOAD_CATEGORIES.map(
+            (cat) => `
+              <button type="button" class="preset-chip" data-add-preset="${cat.key}">
+                + Sample ${cat.key.replace(/([A-Z])/g, " $1")} Photo
+              </button>
+            `
+          ).join("");
+        }
+
+        renderUploadCategorizedSections();
+      }
+
+      function renderUploadCategorizedSections() {
+        const container = document.getElementById("uploadCategorizedSections");
+        if (!container) return;
+
+        container.innerHTML = UPLOAD_CATEGORIES.map((cat) => {
+          const slots = uploadSlotsState[cat.key] || [];
+          return `
+            <div class="cat-section-block">
+              <h4 class="cat-section-heading">${escapeHtml(cat.label)}</h4>
+              <div class="pic-slots-grid">
+                ${slots
+                  .map((url, idx) => {
+                    const isPaidSlot = idx >= 3;
+                    return `
+                      <div class="pic-slot-card">
+                        <div class="pic-slot-head">
+                          <span class="pic-slot-num">Photo #${idx + 1}</span>
+                          <span class="pic-slot-tag ${isPaidSlot ? "paid" : ""}">${
+                            isPaidSlot ? `+${formatMoney(10)} Slot` : "Included"
+                          }</span>
+                        </div>
+                        <div class="pic-thumb-box">
+                          <img src="${escapeHtml(url || ROOM_PHOTOS_PRESETS.exterior[0])}" alt="Photo #${idx + 1}" />
+                        </div>
+                        <label class="choose-file-dark-btn">
+                          <span>Choose Image File</span>
+                          <input type="file" accept="image/*" style="display:none;" data-file-cat="${cat.key}" data-file-idx="${idx}" />
+                        </label>
+                        <input type="url" class="pic-url-input" value="${escapeHtml(url || "")}" placeholder="https://..." data-url-cat="${cat.key}" data-url-idx="${idx}" />
+                        ${
+                          slots.length > 1
+                            ? `<button type="button" class="btn btn-danger btn-sm" data-remove-cat="${cat.key}" data-remove-idx="${idx}">Remove</button>`
+                            : ""
+                        }
+                      </div>
+                    `;
+                  })
+                  .join("")}
+                <button type="button" class="add-photo-dashed-card" data-add-slot-cat="${cat.key}">
+                  <span class="add-photo-plus">+</span>
+                  <span class="add-photo-label">Add Photo #${slots.length + 1}</span>
+                  <span class="add-photo-sub">${
+                    slots.length >= 3
+                      ? `${formatMoney(10)} extra slot`
+                      : `${3 - slots.length} slot(s) remaining`
+                  }</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("uploadPresetChips")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-add-preset]");
+        if (!btn) return;
+        const key = btn.dataset.addPreset;
+        const presets = ROOM_PHOTOS_PRESETS[key] || ROOM_PHOTOS_PRESETS.exterior;
+        const list = uploadSlotsState[key] || [];
+        list.push(presets[list.length % presets.length]);
+        uploadSlotsState[key] = list;
+        renderUploadCategorizedSections();
+      });
+
+      document.getElementById("uploadCategorizedSections")?.addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add-slot-cat]");
+        if (addBtn) {
+          const key = addBtn.dataset.addSlotCat;
+          const presets = ROOM_PHOTOS_PRESETS[key] || ROOM_PHOTOS_PRESETS.exterior;
+          const list = uploadSlotsState[key] || [];
+          list.push(presets[list.length % presets.length]);
+          uploadSlotsState[key] = list;
+          renderUploadCategorizedSections();
+          return;
+        }
+        const remBtn = e.target.closest("[data-remove-cat]");
+        if (remBtn) {
+          const key = remBtn.dataset.removeCat;
+          const idx = Number(remBtn.dataset.removeIdx);
+          uploadSlotsState[key] = (uploadSlotsState[key] || []).filter((_, i) => i !== idx);
+          renderUploadCategorizedSections();
+        }
+      });
+
+      document.getElementById("uploadCategorizedSections")?.addEventListener("input", (e) => {
+        const urlInput = e.target.closest("[data-url-cat]");
+        if (!urlInput) return;
+        const key = urlInput.dataset.urlCat;
+        const idx = Number(urlInput.dataset.urlIdx);
+        if (uploadSlotsState[key]) {
+          uploadSlotsState[key][idx] = urlInput.value.trim();
+          const img = urlInput.closest(".pic-slot-card")?.querySelector("img");
+          if (img && urlInput.value.trim()) img.src = urlInput.value.trim();
+        }
+      });
+
+      document.getElementById("uploadCategorizedSections")?.addEventListener("change", (e) => {
+        const fileInput = e.target.closest("[data-file-cat]");
+        if (!fileInput || !fileInput.files?.[0]) return;
+        const key = fileInput.dataset.fileCat;
+        const idx = Number(fileInput.dataset.fileIdx);
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string" && uploadSlotsState[key]) {
+            uploadSlotsState[key][idx] = reader.result;
+            renderUploadCategorizedSections();
+          }
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      });
+
+      document.getElementById("propertyUploadForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!appState.currentUser) {
+          openAuthModal("signup", "Please sign up or log in before uploading.");
+          return;
+        }
+
+        const editingId = document.getElementById("editingPropertyId")?.value || "";
+        const listingType =
+          document.getElementById("uploadListingType")?.value === "rent" ? "rent" : "sale";
+        const title = document.getElementById("uploadTitle")?.value.trim() || "";
+        const location = document.getElementById("uploadLocation")?.value.trim() || "";
+        const city = document.getElementById("uploadCity")?.value.trim() || location || "Global";
+        const enteredBuy = Number(document.getElementById("uploadBuyMonthly")?.value || 2000);
+        const enteredRent = Number(document.getElementById("uploadRentMonthly")?.value || 0);
+        const buyMonthly = Math.max(100, Math.round(toUsdFromSelected(enteredBuy)));
+        const rawRentUsd = Math.round(toUsdFromSelected(enteredRent));
+        const rentMonthly = Math.max(rawRentUsd, Math.round(buyMonthly * 1.25));
+        const beds = Math.max(1, Number(document.getElementById("uploadBeds")?.value || 3));
+        const baths = Math.max(1, Number(document.getElementById("uploadBaths")?.value || 3));
+        const sqft = Math.max(200, Number(document.getElementById("uploadSqft")?.value || 3000));
+        const description = document.getElementById("uploadDescription")?.value.trim() || "";
+
+        const cleanPhotos = {};
+        UPLOAD_CATEGORIES.forEach((cat) => {
+          const valid = (uploadSlotsState[cat.key] || []).filter((u) => Boolean(u && u.trim()));
+          cleanPhotos[cat.key] = valid.length ? valid : [ROOM_PHOTOS_PRESETS[cat.key][0]];
+        });
+
+        if (editingId) {
+          appState.properties = appState.properties.map((p) =>
+            p.id === editingId
+              ? {
+                  ...p,
+                  listingType,
+                  title,
+                  location,
+                  city,
+                  buyMonthly,
+                  rentMonthly,
+                  beds,
+                  baths,
+                  sqft,
+                  description,
+                  photos: cleanPhotos,
+                  isPublic: true
+                }
+              : p
+          );
+          document.getElementById("editingPropertyId").value = "";
+          document.getElementById("uploadFormHeading").textContent = "1. PROPERTY DETAILS & CATEGORY";
+          document.getElementById("submitUploadBtn").textContent = "Publish Property Publicly";
+          document.getElementById("cancelEditUploadBtn").style.display = "none";
+          showToast("Property updated and synced publicly!");
+        } else {
+          const newId = "prop-" + Date.now();
+          appState.properties.unshift({
+            id: newId,
+            title,
+            listingType,
+            city,
+            location,
+            beds,
+            baths,
+            sqft,
+            buyMonthly,
+            rentMonthly,
+            isPublic: true,
+            ownerEmail: appState.currentUser.email,
+            ownerName: appState.currentUser.name,
+            description,
+            photos: cleanPhotos
+          });
+          activeChatPropertyId = newId;
+          showToast(
+            `Published "${title}" publicly under ${listingType === "rent" ? "For Rent" : "Home for Sale"}!`
+          );
+        }
+
+        persistState();
+        updateUnreadBadge();
+        switchView("home");
+      });
+
+      document.getElementById("cancelEditUploadBtn")?.addEventListener("click", () => {
+        document.getElementById("editingPropertyId").value = "";
+        document.getElementById("uploadFormHeading").textContent = "1. PROPERTY DETAILS & CATEGORY";
+        document.getElementById("submitUploadBtn").textContent = "Publish Property Publicly";
+        document.getElementById("cancelEditUploadBtn").style.display = "none";
+        switchView("messages");
+      });
+
+      // ==================== MESSAGES & STORED UPLOADS VIEW ====================
+      function updateUnreadBadge() {
+        const badge = document.getElementById("unreadCountBadge");
+        if (!badge) return;
+        const count = appState.messages.length;
+        badge.textContent = String(count);
+        badge.classList.toggle("visible", count > 0);
+      }
+
+      function renderMessagesView() {
+        const container = document.getElementById("messagesContentContainer");
+        if (!container) return;
+
+        const user = appState.currentUser;
+        const userUploads = user
+          ? appState.properties.filter((p) => p.ownerEmail === user.email)
+          : [];
+
+        // Gated requirement: if not logged in OR no uploads yet, display "No uploads yet" + "Go to Uploads"
+        if (!user || userUploads.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state-box">
+              <h2 style="margin:0 0 8px; font-size:30px; color:var(--bg-forest);">No uploads yet</h2>
+              <p style="margin:0 0 20px; font-size:14px; color:var(--ink-secondary);">
+                Log in and upload your property first to store your listings for editing and chat with interested clients.
+              </p>
+              <button type="button" class="btn btn-primary" id="goToUploadsFromEmptyBtn">
+                Go to Uploads
+              </button>
+            </div>
+          `;
+          document.getElementById("goToUploadsFromEmptyBtn")?.addEventListener("click", () => {
+            switchView("uploads");
+          });
+          return;
+        }
+
+        if (!activeChatPropertyId || !userUploads.some((p) => p.id === activeChatPropertyId)) {
+          activeChatPropertyId = userUploads[0].id;
+        }
+
+        const activeProp = userUploads.find((p) => p.id === activeChatPropertyId) || userUploads[0];
+        const threadMessages = appState.messages.filter((m) => m.propertyId === activeProp.id);
+
+        container.innerHTML = `
+          <div class="messages-layout">
+            <div class="panel-card" style="padding:18px;">
+              <h3 style="margin:0 0 12px; font-size:22px; color:var(--bg-forest);">
+                My Stored Uploads (${userUploads.length})
+              </h3>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${userUploads
+                  .map((item) => {
+                    const isSelected = item.id === activeProp.id;
+                    const thumb = item.photos?.exterior?.[0] || ROOM_PHOTOS_PRESETS.exterior[0];
+                    return `
+                      <div style="border:2px solid ${
+                        isSelected ? "var(--bg-forest)" : "var(--border-light)"
+                      }; border-radius:14px; padding:12px; background:${
+                        isSelected ? "var(--gold-tint)" : "#ffffff"
+                      };">
+                        <div style="display:flex; gap:10px; align-items:center;">
+                          <img src="${escapeHtml(thumb)}" alt="" style="width:62px; height:62px; border-radius:10px; object-fit:cover;" />
+                          <div style="min-width:0; flex:1;">
+                            <div style="font-weight:800; font-size:14px; color:var(--bg-forest); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                              ${escapeHtml(item.title)}
+                            </div>
+                            <div style="font-size:12px; color:var(--ink-secondary);">
+                              ${item.listingType === "rent" ? "For Rent" : "Home for Sale"} • ${escapeHtml(item.city || "")}
+                            </div>
+                            <div style="font-size:11.5px; font-weight:700; color:var(--emerald-accent); margin-top:2px;">
+                              Buy: ${formatMoney(item.buyMonthly)}/mo • Rent: ${formatMoney(item.rentMonthly)}/mo
+                            </div>
+                          </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:10px;">
+                          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-select-chat-prop="${escapeHtml(item.id)}">
+                            Open Chat
+                          </button>
+                          <button type="button" class="btn btn-outline btn-sm" data-edit-upload-prop="${escapeHtml(item.id)}">
+                            Edit Property
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="chat-window">
+              <div class="chat-header">
+                <div>
+                  <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold-primary); font-weight:700;">
+                    Property Inquiry Space
+                  </div>
+                  <div style="font-size:17px; font-weight:700;">${escapeHtml(activeProp.title)}</div>
+                </div>
+                <span class="badge badge-public">${threadMessages.length} Message(s)</span>
+              </div>
+
+              <div class="chat-bubbles" id="chatBubblesList">
+                ${
+                  threadMessages.length
+                    ? threadMessages
+                        .map((msg) => {
+                          const isOutgoing = msg.senderEmail === user.email;
+                          return `
+                            <div class="bubble-row ${isOutgoing ? "outgoing" : "incoming"}">
+                              <div class="bubble-meta">
+                                ${escapeHtml(isOutgoing ? "You" : msg.senderName)} • ${escapeHtml(msg.timestamp || "")}
+                              </div>
+                              <div class="bubble">${escapeHtml(msg.text)}</div>
+                            </div>
+                          `;
+                        })
+                        .join("")
+                    : `<div style="text-align:center; color:var(--ink-muted); font-size:13px; margin:auto;">No client inquiries on this listing yet. Send a note below or wait for buyers to message you.</div>`
+                }
+              </div>
+
+              <form class="chat-composer" id="chatReplyForm">
+                <input type="text" id="chatReplyInput" class="input" placeholder="Reply to interested buyers or renters..." required />
+                <button type="submit" class="btn btn-gold">Send</button>
+              </form>
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll("[data-select-chat-prop]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeChatPropertyId = btn.dataset.selectChatProp;
+            renderMessagesView();
+          });
+        });
+
+        container.querySelectorAll("[data-edit-upload-prop]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const prop = appState.properties.find((p) => p.id === btn.dataset.editUploadProp);
+            if (!prop) return;
+            document.getElementById("editingPropertyId").value = prop.id;
+            document.getElementById("uploadListingType").value = prop.listingType || "sale";
+            document.getElementById("uploadTitle").value = prop.title || "";
+            document.getElementById("uploadLocation").value = prop.location || "";
+            document.getElementById("uploadCity").value = prop.city || "";
+            const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.USD;
+            document.getElementById("uploadBuyMonthly").value = Math.round((prop.buyMonthly || 2000) * cfg.rate);
+            document.getElementById("uploadRentMonthly").value = Math.round((prop.rentMonthly || 2800) * cfg.rate);
+            document.getElementById("uploadBeds").value = prop.beds || 3;
+            document.getElementById("uploadBaths").value = prop.baths || 3;
+            document.getElementById("uploadSqft").value = prop.sqft || 3000;
+            document.getElementById("uploadDescription").value = prop.description || "";
+            uploadSlotsState = {
+              exterior: [...(prop.photos?.exterior || [ROOM_PHOTOS_PRESETS.exterior[0]])],
+              bedroom: [...(prop.photos?.bedroom || [ROOM_PHOTOS_PRESETS.bedroom[0]])],
+              kitchen: [...(prop.photos?.kitchen || [ROOM_PHOTOS_PRESETS.kitchen[0]])],
+              livingRoom: [...(prop.photos?.livingRoom || [ROOM_PHOTOS_PRESETS.livingRoom[0]])],
+              bathroom: [...(prop.photos?.bathroom || [ROOM_PHOTOS_PRESETS.bathroom[0]])]
+            };
+            document.getElementById("uploadFormHeading").textContent = "EDITING PROPERTY LISTING";
+            document.getElementById("submitUploadBtn").textContent = "Save Updated Listing";
+            document.getElementById("cancelEditUploadBtn").style.display = "inline-flex";
+            switchView("uploads");
+          });
+        });
+
+        document.getElementById("chatReplyForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("chatReplyInput");
+          const text = (input?.value || "").trim();
+          if (!text) return;
+          appState.messages.push({
+            id: "msg-" + Date.now(),
+            propertyId: activeProp.id,
+            propertyTitle: activeProp.title,
+            senderName: user.name,
+            senderEmail: user.email,
+            ownerEmail: activeProp.ownerEmail,
+            text,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+          persistState();
+          updateUnreadBadge();
+          renderMessagesView();
+        });
+      }
+
+      // ==================== MULTI-CURRENCY SELECTOR ====================
+      function updateCurrencyLabels() {
+        const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.USD;
+        const buyLabel = document.getElementById("labelBuyMonthly");
+        const rentLabel = document.getElementById("labelRentMonthly");
+        const slotNotice = document.getElementById("uploadSlotFeeNotice");
+        if (buyLabel) {
+          buyLabel.textContent = `Monthly Buy Pay (${cfg.code} ${cfg.symbol.trim()}) *`;
+        }
+        if (rentLabel) {
+          rentLabel.textContent = `Monthly Rent Pay (${cfg.code} ${cfg.symbol.trim()}) — Must Exceed Buy Pay *`;
+        }
+        if (slotNotice) {
+          slotNotice.textContent = `Each category allows up to 3 photos/details. Pay ${formatMoney(10)} per extra slot beyond 3.`;
+        }
+      }
+
+      const currencySelectorEl = document.getElementById("currencySelector");
+      if (currencySelectorEl) {
+        currencySelectorEl.value = selectedCurrency;
+        currencySelectorEl.addEventListener("change", (e) => {
+          const nextCode = e.target.value;
+          if (CURRENCIES[nextCode]) {
+            selectedCurrency = nextCode;
+            localStorage.setItem(CURRENCY_STORAGE_KEY, selectedCurrency);
+            updateCurrencyLabels();
+            renderHome();
+            renderMessagesView();
+            renderUploadCategorizedSections();
+            if (document.getElementById("detailModal")?.classList.contains("open")) {
+              renderDetailModal();
+            }
+            showToast(`Currency updated to ${selectedCurrency}`);
+          }
+        });
+      }
+
+      // Initial Startup
+      updateCurrencyLabels();
+      renderAuthControls();
+      updateUnreadBadge();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
